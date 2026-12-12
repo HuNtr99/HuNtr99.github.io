@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<!--
+  LESSON 1: HTML is the STRUCTURE of the page (the skeleton).
+  Every page starts with <!DOCTYPE html>, then one <html> element that holds:
+    <head>  = information ABOUT the page (title, fonts, CSS file). Not shown on screen.
+    <body>  = everything the visitor actually sees.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- This line makes the site look right on phones -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abdullah Mohamed Ahmed | Software Engineer</title>
+  <!-- The description shows up under your link in Google results -->
+  <meta name="description" content="Portfolio of Abdullah Mohamed Ahmed, Computer Science graduate and software engineer working on backend services, concurrent systems and software architecture." />
+
+  <!-- Google Fonts: two typefaces, one for text and one "code" font for accents -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+
+  <!-- Link our own CSS file (the "skin" / styling) -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- ========== NAVIGATION BAR ========== -->
+  <!-- <header> and <nav> are "semantic" tags: they tell browsers and screen readers what the part is for -->
+  <header class="nav">
+    <a href="#top" class="logo">&lt;AMA /&gt;</a>
+    <!-- Each link points to an id further down the page, e.g. href="#projects" jumps to id="projects" -->
+    <nav>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#cv">CV</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- ========== HERO (the first thing people see) ========== -->
+    <section class="hero">
+      <p class="mono accent">Hi, my name is</p>
+      <h1>Abdullah Mohamed Ahmed.</h1>
+      <h2>I build fast, reliable backend software.</h2>
+      <p class="lead">
+        Computer Science graduate and software engineer focused on software architecture,
+        concurrent systems, DevOps and performant backend services.
+      </p>
+      <div class="buttons">
+        <a href="#projects" class="btn">See my work</a>
+        <!-- TODO: put your CV file in the folder and name it cv.pdf, then this button works -->
+        <a href="cv.pdf" class="btn btn-outline" download>Download CV</a>
+      </div>
+    </section>
+
+    <!-- ========== ABOUT ========== -->
+    <section id="about" class="section">
+      <h3 class="section-title"><span class="mono accent">01.</span> About me</h3>
+      <div class="about-grid">
+        <div>
+          <!-- TODO: rewrite this in your own words. Keep it to 2 or 3 short paragraphs. -->
+          <p>
+            I'm a Computer Science graduate from Multimedia University (MMU) in Malaysia.
+            I enjoy the parts of software most people never see: the server, the database,
+            and the code that keeps many things running at the same time without breaking.
+          </p>
+          <p>
+            My projects range from low-level C programs using shared memory and sockets,
+            to REST APIs on Node.js and PostgreSQL, to Java desktop systems designed with
+            clean architecture and GoF design patterns.
+          </p>
+          <p>Right now I'm looking for software engineering roles where I can keep learning and ship real products.</p>
+        </div>
+        <ul class="facts">
+          <li><span class="mono accent">Based in</span> Malaysia</li>
+          <li><span class="mono accent">Focus</span> Backend, systems, architecture</li>
+          <li><span class="mono accent">Open to</span> Full-time and internship roles</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========== SKILLS ========== -->
+    <section id="skills" class="section">
+      <h3 class="section-title"><span class="mono accent">02.</span> Skills</h3>
+      <!-- A "grid" of cards. The CSS decides how many fit per row. -->
+      <div class="skills-grid">
+        <div class="card">
+          <h4>Languages</h4>
+          <ul class="tags"><li>Java</li><li>C</li><li>C++</li><li>JavaScript</li><li>SQL</li><li>Bash</li></ul>
+        </div>
+        <div class="card">
+          <h4>Backend &amp; APIs</h4>
+          <ul class="tags"><li>Node.js</li><li>Express.js</li><li>REST APIs</li><li>Java Swing</li></ul>
+        </div>
+        <div class="card">
+          <h4>Databases &amp; Cloud</h4>
+          <ul class="tags"><li>PostgreSQL</li><li>Supabase</li><li>SQLite</li></ul>
+        </div>
+        <div class="card">
+          <h4>Systems &amp; Architecture</h4>
+          <ul class="tags"><li>POSIX IPC</li><li>TCP/IP Sockets</li><li>GoF Patterns</li><li>SOLID</li></ul>
+        </div>
+        <div class="card">
+          <h4>Tools</h4>
+          <ul class="tags"><li>Git</li><li>GitHub CLI</li><li>Postman</li><li>Linux / macOS</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PROJECTS ========== -->
+    <section id="projects" class="section">
+      <h3 class="section-title"><span class="mono accent">03.</span> Projects</h3>
+      <!--
+        LESSON: every project card has the same shape. To add a new project,
+        copy one whole <article> ... </article> block and change the text.
+        data-tags is used by script.js for the filter buttons.
+      -->
+      <div class="filters">
+        <button class="filter active" data-filter="all">All</button>
+        <button class="filter" data-filter="java">Java</button>
+        <button class="filter" data-filter="c">C / C++</button>
+        <button class="filter" data-filter="web">Web &amp; APIs</button>
+      </div>
+
+      <div class="projects-grid">
+        <article class="project" data-tags="java web">
+          <h4>NexusStore E-Commerce</h4>
+          <p>Java e-commerce system built with Factory, Strategy and Observer patterns, SQLite persistence and a built-in HTTP server. Group project, MMU Software Design.</p>
+          <ul class="tags small"><li>Java</li><li>Design Patterns</li><li>SQLite</li></ul>
+          <a href="https://github.com/HuNtr99/nexusstore-ecommerce" target="_blank" rel="noopener">View code &rarr;</a>
+        </article>
+
+        <article class="project" data-tags="c">
+          <h4>Concurrent Multiplayer Game</h4>
+          <p>3-player networked Dots-and-Boxes in C using POSIX shared memory (mmap), semaphores, process-shared mutexes and TCP sockets.</p>
+          <ul class="tags small"><li>C</li><li>Sockets</li><li>IPC</li></ul>
+          <a href="https://github.com/HuNtr99/multiprocess-multiplayer-game" target="_blank" rel="noopener">View code &rarr;</a>
+        </article>
+
+        <article class="project" data-tags="web">
+          <h4>ERP Inventory &amp; Order API</h4>
+          <p>REST API for inventory and multi-item sales orders with stock validation, automatic stock decrement and relational Supabase PostgreSQL.</p>
+          <ul class="tags small"><li>Node.js</li><li>Express</li><li>PostgreSQL</li></ul>
+          <a href="https://github.com/HuNtr99/erp-inventory-order-api" target="_blank" rel="noopener">View code &rarr;</a>
+        </article>
+
+        <article class="project" data-tags="c">
+          <h4>Algorithms &amp; Benchmarks</h4>
+          <p>C++ Radix Sort and Heap Sort with step-by-step visualizers, hash table search benchmarks and a synthetic dataset generator.</p>
+          <ul class="tags small"><li>C++</li><li>Algorithms</li><li>Benchmarking</li></ul>
+          <a href="https://github.com/HuNtr99/algorithms-and-data-structures" target="_blank" rel="noopener">View code &rarr;</a>
+        </article>
+
+        <article class="project" data-tags="java">
+          <h4>Smart Parking Lot System</h4>
+          <p>Java Swing + SQLite parking system with automatic spot allocation by vehicle type, ticketing, and Strategy-pattern fine schemes.</p>
+          <ul class="tags small"><li>Java</li><li>OOAD</li><li>SQLite</li></ul>
+          <a href="https://github.com/HuNtr99/smart-parking-lot-system" target="_blank" rel="noopener">View code &rarr;</a>
+        </article>
+
+        <article class="project" data-tags="java">
+          <h4>Smart Waste Management</h4>
+          <p>Recycling and waste collection system with Resident, Collector and Admin dashboards, reward points and a SQLite DAO layer.</p>
+          <ul class="tags small"><li>Java</li><li>Swing</li><li>MVC</li></ul>
+          <a href="https://github.com/HuNtr99/smart-waste-management-system" target="_blank" rel="noopener">View code &rarr;</a>
+        </article>
+
+        <article class="project" data-tags="java">
+          <h4>Seminar Management System</h4>
+          <p>Desktop portal for postgraduate research seminars with Student, Evaluator and Coordinator roles, rubric scoring and CSV reports.</p>
+          <ul class="tags small"><li>Java</li><li>OOAD</li><li>Swing</li></ul>
+          <a href="https://github.com/HuNtr99/seminar-management-system" target="_blank" rel="noopener">View code &rarr;</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========== CV / TIMELINE ========== -->
+    <section id="cv" class="section">
+      <h3 class="section-title"><span class="mono accent">04.</span> Education &amp; Experience</h3>
+      <!-- TODO: replace with the real entries from your CV (dates, degree, jobs, internships) -->
+      <ol class="timeline">
+        <li>
+          <span class="mono accent">20XX – 20XX</span>
+          <h4>Bachelor of Computer Science</h4>
+          <p class="muted">Multimedia University (MMU), Malaysia</p>
+          <p>Coursework in software design, operating systems, algorithms and databases. Final year project: Khidmati.</p>
+        </li>
+        <li>
+          <span class="mono accent">20XX</span>
+          <h4>Job or internship title</h4>
+          <p class="muted">Company name</p>
+          <p>One or two lines on what you built and the result.</p>
+        </li>
+      </ol>
+      <a href="cv.pdf" class="btn btn-outline" download>Download full CV (PDF)</a>
+    </section>
+
+    <!-- ========== CONTACT ========== -->
+    <section id="contact" class="section contact">
+      <h3 class="section-title center"><span class="mono accent">05.</span> Get in touch</h3>
+      <p class="lead center">I'm open to new opportunities. Whether you have a role, a project or a question, my inbox is open.</p>
+      <div class="buttons center">
+        <a href="mailto:abdullah.m.ahemd@gmail.com" class="btn">Say hello</a>
+        <a href="https://github.com/HuNtr99" class="btn btn-outline" target="_blank" rel="noopener">GitHub</a>
+        <!-- TODO: add your LinkedIn link if you have one -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer mono">
+    <p>Built from scratch with HTML, CSS &amp; JavaScript by Abdullah · <span id="year"></span></p>
+  </footer>
+
+  <!-- JavaScript goes at the end so the page shows first, then the interactivity loads -->
+  <script src="script.js"></script>
+</body>
+</html>
