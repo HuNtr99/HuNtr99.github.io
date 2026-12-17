@@ -24,7 +24,7 @@ Every file is full of comments that start with `LESSON` or `TODO`. Read them in 
 
 1. **Change a colour.** In `style.css`, find `--accent: #00d26a;` near the top. Change it to `#38bdf8` and save. Every green thing turns blue. That is what CSS variables are for.
 2. **Fill in your CV.** In `index.html`, search for `TODO`. Replace the placeholder dates and jobs in the timeline with your real ones.
-3. **Add your CV file.** Put your CV in this folder and name it exactly `cv.pdf`. Both "Download CV" buttons will work.
+3. **Add your CV file.** Put your CV in this folder and name it exactly `cv.pdf`. Then search `index.html` for `cv.pdf` and turn the two hidden buttons back on.
 4. **Add a project.** Copy one whole `<article class="project">…</article>` block, paste it below, and change the text and link.
 5. **Use the browser's inspector.** Right-click anything on the page and choose "Inspect". You can see which HTML and CSS make it, and even change values live to experiment.
 
